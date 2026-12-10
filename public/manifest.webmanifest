@@ -1,0 +1,16 @@
+{
+  "name": "SocialX",
+  "short_name": "SocialX",
+  "description": "Bilingual social networking platform with real-time messaging, stories, and community feed.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "icons": [
+    {
+      "src": "/src/assets/images/socialx_logo_1796882591705.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

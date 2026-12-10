@@ -1,0 +1,6 @@
+{
+  "name": "SocialX",
+  "description": "SocialX is a bilingual (English & Bengali) social networking platform with real-time messaging, stories, news feed, friend connections, notifications, and admin moderation.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

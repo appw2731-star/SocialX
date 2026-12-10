@@ -1,0 +1,43 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidImage() {
+      return request.resource.size < 8 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+
+    function isValidAudio() {
+      return request.resource.size < 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('audio/(webm|ogg|mp4|mpeg|wav)');
+    }
+
+    match /avatars/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidImage();
+    }
+
+    match /covers/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidImage();
+    }
+
+    match /posts/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidImage();
+    }
+
+    match /stories/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidImage();
+    }
+
+    match /messages/{conversationId}/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if isSignedIn() && request.auth.uid == userId && (isValidImage() || isValidAudio());
+    }
+  }
+}
